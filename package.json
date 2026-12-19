@@ -1,0 +1,13 @@
+{
+  "name": "pex-responsive-less-layout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive Flexbox implementation of the supplied Photoshop mockup",
+  "scripts": {
+    "build": "lessc less/style.less css/style.css",
+    "watch": "less-watch-compiler less css style.less"
+  },
+  "devDependencies": {
+    "less": "^4.9.1"
+  }
+}
