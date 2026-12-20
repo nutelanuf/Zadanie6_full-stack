@@ -76,22 +76,9 @@
 
   <footer class="footer"><div class="container"><p>psum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></footer>
   <script src="../js/main.js" defer></script>
-  <div class="performance-panel">
-    <h3>Производительность страницы</h3>
-
-    <div class="performance-row">
-        <span>DOMContentLoaded:</span>
-        <strong id="dom-time">Измерение...</strong>
-    </div>
-
-    <div class="performance-row">
-        <span>Load:</span>
-        <strong id="load-time">Измерение...</strong>
-    </div>
-
-    <button type="button" onclick="location.reload()">
-        Повторить измерение
-    </button>
+  <div id="performance-panel">
+    <strong>Десктопная версия без LESS</strong>
+    <div id="performance-result">Выполняется измерение...</div>
 </div>
 
 <script>
@@ -99,11 +86,23 @@
         setTimeout(function () {
             const timing = performance.getEntriesByType('navigation')[0];
 
-            document.getElementById('dom-time').textContent =
-                timing.domContentLoadedEventEnd.toFixed(2) + ' мс';
+            const dom = timing.domContentLoadedEventEnd;
+            const load = timing.loadEventEnd;
+            const difference = load - dom;
+            const elements = document.querySelectorAll('*').length;
 
-            document.getElementById('load-time').textContent =
-                timing.loadEventEnd.toFixed(2) + ' мс';
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    const frames = performance.now();
+
+                    document.getElementById('performance-result').textContent =
+                        `DOMContentLoaded: ${dom.toFixed(2)} мс | ` +
+                        `load: ${load.toFixed(2)} мс | ` +
+                        `разница: ${difference.toFixed(2)} мс | ` +
+                        `2 кадра: ${frames.toFixed(2)} мс | ` +
+                        `DOM: ${elements}`;
+                });
+            });
         }, 0);
     });
 </script>
