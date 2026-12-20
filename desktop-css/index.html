@@ -76,5 +76,36 @@
 
   <footer class="footer"><div class="container"><p>psum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></footer>
   <script src="../js/main.js" defer></script>
+  <div class="performance-panel">
+    <h3>Производительность страницы</h3>
+
+    <div class="performance-row">
+        <span>DOMContentLoaded:</span>
+        <strong id="dom-time">Измерение...</strong>
+    </div>
+
+    <div class="performance-row">
+        <span>Load:</span>
+        <strong id="load-time">Измерение...</strong>
+    </div>
+
+    <button type="button" onclick="location.reload()">
+        Повторить измерение
+    </button>
+</div>
+
+<script>
+    window.addEventListener('load', function () {
+        setTimeout(function () {
+            const timing = performance.getEntriesByType('navigation')[0];
+
+            document.getElementById('dom-time').textContent =
+                timing.domContentLoadedEventEnd.toFixed(2) + ' мс';
+
+            document.getElementById('load-time').textContent =
+                timing.loadEventEnd.toFixed(2) + ' мс';
+        }, 0);
+    });
+</script>
 </body>
 </html>
